@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zohal - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- navbar -->
+    <header class="navbar">
+      <a href="index.html" class="logo">
+        <img src="" alt="" />
+        <span>Zohal</span>
+      </a>
+
+      <div class="search">
+        <input type="search" id="search-input" placeholder="Cari lagu..." />
+      </div>
+
+      <div class="nav-right">
+        <button id="theme-toggle" aria-label="Ganti tena">🌙</button>
+        <a href="profile.html" class="avatar" aria-label="Foto profil">
+          <img src="" alt="" />
+        </a>
+        <button id="menu-toggle" class="hamburger" aria-label="Buka menu">
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <nav>
+          <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="library.html">Library</a></li>
+          </ul>
+        </nav>
+
+        <h3>Liked Songs</h3>
+        <ul id="sidebar-liked">
+          <!-- diisi js dari local -->
+        </ul>
+      </aside>
+
+      <main class="content">
+        <section class="greeting">
+          <h1>
+            <span id="greet">Haloo</span>, <span class="highlight">Demaz</span>
+          </h1>
+          <p>Mau orbit ke lagu mana hari ini?</p>
+        </section>
+
+        <!-- quick access -->
+        <section class="quick-access">
+          <button class="quick-item" data-index="0">
+            <img src="" alt="" />
+            <span>Judul Lagu 1</span>
+          </button>
+          <!-- ulangi sampe 6 item -->
+        </section>
+
+        <!-- sedang diputar -->
+        <section class="now-playing">
+          <img src="" alt="" id="np-cover" class="spin"/>
+          <div>
+            <p class="label">Sedang diputar</p>
+            <h2 id="np-title">judul lagu</h2>
+            <p id="np-artist">Nama Artis</p>
+          </div>
+        </section>
+
+        <!-- 4. Filter mood -->
+        <section class="mood">
+          <h2>Jelajahi Galaksi</h2>
+          <div class="mood-buttons">
+            <button class="mood-btn active" data-mood="semua">Semua</button>
+            <button class="mood-btn" data-mood="chill">Chill</button>
+            <button class="mood-btn" data-mood="semangat">Semangat</button>
+            <button class="mood-btn" data-mood="galau">Galau</button>
+            <button class="mood-btn" data-mood="fokus">Fokus</button>
+          </div>
+        </section>
+
+        <!-- 5. Daftar lagu -->
+        <section class="song-list">
+          <h2>Semua Lagu</h2>
+          <ul id="playlist">
+            <li class="song" data-index="0">
+              <span class="no">1</span>
+              <img src="assets/covers/lagu1.jpg" alt="" />
+              <div class="info">
+                <p class="title">Judul Lagu 1</p>
+                <p class="artist">Nama Artis</p>
+              </div>
+              <span class="duration">3:42</span>
+              <button class="like-btn" aria-label="Suka lagu">♡</button>
+            </li>
+            <!-- ulangi untuk lagu lain -->
+          </ul>
+        </section>
+
+        <footer>
+          <p>© 2026 Zohal Music Player · Dibuat oleh Demaz</p>
+        </footer>
+      </main>
+    </div>
+
+    <div class="player">
+      <div class="player-info">
+        <img src="" alt="" id="player-cover"/>
+      </div>
+      <div>
+        <p id="player-title">Judul Lagu</p>
+        <p id="player-artist">Nama Artis</p>
+      </div>
+    </div>
+
+    <div class="player-controls">
+      <div class="buttons">
+        <button id="shuffle-btn" aria-label="Shuffle">🔀</button>
+        <button id="prev-btn" aria-label="Sebelumnya">⏮</button>
+        <button id="play-btn" aria-label="Play">▶</button>
+        <button id="next-btn" aria-label="Berikutnya">⏭</button>
+        <button id="repeat-btn" aria-label="Repeat">🔁</button>
+      </div>
+
+      <div class="progress">
+        <span id="current-time">0:00</span>
+        <input type="range" id="progress-bar" value="0" min="0" max="100" />
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+    <div class="player-volume">
+        <input
+          type="range"
+          id="volume"
+          value="70"
+          min="0"
+          max="100"
+          aria-label="Volume"
+        />
+      </div>
+
+      <audio id="audio" src="assets/songs/lagu1.mp3"></audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
