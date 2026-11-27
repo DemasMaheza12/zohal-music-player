@@ -1,11 +1,175 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zohal - Profile</title>
-</head>
-<body>
-  
-</body>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zohal - Profile</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ========== NAVBAR ========== -->
+    <header class="navbar">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.png" alt="Logo Zohal" />
+        <span>Zohal</span>
+      </a>
+
+      <div class="search">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Cari lagu atau artis..."
+          aria-label="Cari lagu atau artis"
+        />
+      </div>
+
+      <div class="nav-right">
+        <button id="theme-toggle" aria-label="Ganti tema">🌙</button>
+        <a href="profile.html" class="avatar" aria-label="Buka profil">
+          <img src="assets/avatar.png" alt="Foto profil" />
+        </a>
+        <button id="menu-toggle" class="hamburger" aria-label="Buka menu">☰</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- ========== SIDEBAR ========== -->
+      <aside class="sidebar" id="sidebar">
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="library.html">Library</a></li>
+          </ul>
+        </nav>
+
+        <h3>Liked Songs</h3>
+        <ul id="sidebar-liked">
+          <!-- diisi JS dari localStorage -->
+        </ul>
+      </aside>
+
+      <!-- ========== KONTEN PROFILE ========== -->
+      <main class="content">
+        <section class="profile-card">
+          <img src="assets/avatar.png" alt="Foto Demaz" class="profile-photo" />
+          <div>
+            <h1>Demaz</h1>
+            <p class="role">Mahasiswa Informatika</p>
+          </div>
+          <p class="bio">
+            Halo! Aku Demaz, mahasiswa Informatika yang lagi belajar frontend.
+            Zohal adalah final project Study Club Web Basic, sebuah music player
+            bertema luar angkasa. Zohal sendiri artinya Saturnus 🪐
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <p class="stat-num" id="stat-songs">0</p>
+              <p class="stat-label">Total Lagu</p>
+            </div>
+            <div class="stat">
+              <p class="stat-num" id="stat-liked">0</p>
+              <p class="stat-label">Liked</p>
+            </div>
+            <div class="stat">
+              <p class="stat-num" id="stat-artists">0</p>
+              <p class="stat-label">Artis</p>
+            </div>
+          </div>
+
+          <div class="socials">
+            <a href="https://github.com/USERNAME" target="_blank" class="btn-kuning">GitHub</a>
+            <a href="https://instagram.com/USERNAME" target="_blank" class="btn-outline">Instagram</a>
+            <a href="https://linkedin.com/in/USERNAME" target="_blank" class="btn-outline">LinkedIn</a>
+          </div>
+        </section>
+
+        <section class="about">
+          <h2>Tentang Zohal</h2>
+          <div class="about-grid">
+            <div class="about-item">
+              <p class="about-icon">🎧</p>
+              <h3>Putar Musik</h3>
+              <p>Play, pause, next, prev, shuffle, repeat, dan atur volume.</p>
+            </div>
+            <div class="about-item">
+              <p class="about-icon">♥</p>
+              <h3>Liked Songs</h3>
+              <p>Simpan lagu favorit, tetap tersimpan walau browser ditutup.</p>
+            </div>
+            <div class="about-item">
+              <p class="about-icon">🌙</p>
+              <h3>Night Mode</h3>
+              <p>Ganti tema gelap atau terang sesuai selera.</p>
+            </div>
+            <div class="about-item">
+              <p class="about-icon">🪐</p>
+              <h3>Tema Luar Angkasa</h3>
+              <p>Desain glass dengan nuansa galaksi dan Saturnus.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer>
+          <p>© 2026 Zohal Music Player · Dibuat oleh Demaz</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- ========== TAMPILAN FULL ========== -->
+    <section class="fullview" id="fullview" aria-label="Tampilan penuh lagu">
+      <div class="full-bg" id="full-bg"></div>
+
+      <div class="full-main">
+        <img id="full-cover" class="spin" src="" alt="Cover lagu" />
+        <h2 id="full-title">Judul Lagu</h2>
+        <p id="full-artist">Nama Artis</p>
+      </div>
+
+      <aside class="full-queue">
+        <h3>Selanjutnya</h3>
+        <ul id="queue-list"></ul>
+      </aside>
+    </section>
+
+    <!-- ========== PLAYER BAR ========== -->
+    <div class="player">
+      <div class="player-info">
+        <img src="" alt="Cover lagu" id="player-cover" />
+        <div>
+          <p id="player-title">Judul Lagu</p>
+          <p id="player-artist">Nama Artis</p>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <div class="buttons">
+          <button id="shuffle-btn" aria-label="Shuffle">🔀</button>
+          <button id="prev-btn" aria-label="Sebelumnya">⏮</button>
+          <button id="play-btn" aria-label="Play">▶</button>
+          <button id="next-btn" aria-label="Berikutnya">⏭</button>
+          <button id="repeat-btn" aria-label="Repeat">🔁</button>
+        </div>
+        <div class="progress">
+          <span id="current-time">0:00</span>
+          <input type="range" id="progress-bar" value="0" min="0" max="100" aria-label="Progress lagu" />
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-volume">
+        <span aria-hidden="true">🔊</span>
+        <input type="range" id="volume" value="70" min="0" max="100" aria-label="Volume" />
+        <button id="expand-btn" class="expand-btn" aria-label="Buka tampilan penuh">▲</button>
+      </div>
+
+      <audio id="audio"></audio>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
 </html>

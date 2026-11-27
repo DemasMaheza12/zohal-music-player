@@ -34,21 +34,71 @@ body {
   min-height: 100vh;
   padding: 16px 16px 130px; /* bawah dikasih ruang buat player */
   background:
-    radial-gradient(800px 500px at 85% 0%, rgba(123, 92, 255, 0.3), transparent 70%),
-    radial-gradient(600px 400px at 0% 100%, rgba(79, 209, 255, 0.12), transparent 70%),
+    radial-gradient(
+      800px 500px at 85% 0%,
+      rgba(123, 92, 255, 0.3),
+      transparent 70%
+    ),
+    radial-gradient(
+      600px 400px at 0% 100%,
+      rgba(79, 209, 255, 0.12),
+      transparent 70%
+    ),
     linear-gradient(160deg, var(--bg-1), var(--bg-2));
   background-attachment: fixed;
 }
 
-img { display: block; object-fit: cover; }
-a { color: inherit; text-decoration: none; }
-ul { list-style: none; }
+img {
+  display: block;
+  object-fit: cover;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
 button {
   font: inherit;
   color: inherit;
   background: none;
   border: none;
   cursor: pointer;
+}
+
+/* ================= SCROLLBAR (semua halaman) ================= */
+html {
+  scroll-behavior: smooth;          /* scroll halus */
+  scrollbar-gutter: stable;         /* tempat scrollbar dijaga, jadi layout nggak loncat */
+  scrollbar-width: thin;            /* Firefox */
+  scrollbar-color: rgba(245, 194, 107, 0.45) transparent;
+}
+
+/* Chrome, Edge, Opera */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;     /* bikin thumb keliatan lebih ramping */
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 194, 107, 0.6);  /* jadi kuning pas di-hover */
+  background-clip: padding-box;
+}
+
+/* light mode: scrollbar lebih gelap biar keliatan */
+body.light::-webkit-scrollbar-thumb,
+body.light ::-webkit-scrollbar-thumb {
+  background: rgba(26, 16, 64, 0.25);
+  background-clip: padding-box;
 }
 
 /* ================= 3. EFEK GLASS (dipakai berulang) ================= */
@@ -60,7 +110,9 @@ button {
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 10px 30px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 10px 30px rgba(0, 0, 0, 0.3);
   border-radius: 20px;
 }
 
@@ -76,10 +128,21 @@ button {
   padding: 10px 16px;
 }
 
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; }
-.logo img { width: 34px; height: 34px; }
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 22px;
+}
+.logo img {
+  width: 34px;
+  height: 34px;
+}
 
-.search { flex: 0 1 460px; }
+.search {
+  flex: 0 1 460px;
+}
 .search input {
   width: 100%;
   height: 44px;
@@ -90,9 +153,15 @@ button {
   color: var(--teks);
   outline: none;
 }
-.search input:focus { border-color: var(--kuning); }
+.search input:focus {
+  border-color: var(--kuning);
+}
 
-.nav-right { display: flex; align-items: center; gap: 10px; }
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 #theme-toggle,
 .hamburger {
   width: 44px;
@@ -107,7 +176,9 @@ button {
   border-radius: 50%;
   border: 2px solid var(--kuning);
 }
-.hamburger { display: none; } /* cuma muncul di HP */
+.hamburger {
+  display: none;
+} /* cuma muncul di HP */
 
 /* ================= 5. LAYOUT SIDEBAR + KONTEN ================= */
 .layout {
@@ -131,7 +202,10 @@ button {
   color: var(--teks-pudar);
   font-weight: 500;
 }
-.sidebar nav a:hover { background: rgba(255, 255, 255, 0.06); color: var(--teks); }
+.sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--teks);
+}
 .sidebar nav a.active {
   color: var(--kuning);
   background: rgba(245, 194, 107, 0.12);
@@ -155,11 +229,21 @@ button {
 }
 
 /* ================= 6. ISI HOME ================= */
-.greeting h1 { font-size: 36px; }
-.greeting p { color: var(--teks-pudar); margin-top: 6px; }
-.highlight { color: var(--kuning); }
+.greeting h1 {
+  font-size: 36px;
+}
+.greeting p {
+  color: var(--teks-pudar);
+  margin-top: 6px;
+}
+.highlight {
+  color: var(--kuning);
+}
 
-h2 { font-size: 22px; margin-bottom: 12px; }
+h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
 
 /* quick access: grid 3 kolom */
 .quick-access {
@@ -180,8 +264,13 @@ h2 { font-size: 22px; margin-bottom: 12px; }
   text-align: left;
   transition: background 0.2s;
 }
-.quick-item:hover { background: rgba(255, 255, 255, 0.14); }
-.quick-item img { width: 64px; height: 64px; }
+.quick-item:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.quick-item img {
+  width: 64px;
+  height: 64px;
+}
 
 /* now playing */
 .now-playing {
@@ -190,7 +279,11 @@ h2 { font-size: 22px; margin-bottom: 12px; }
   gap: 24px;
   padding: 24px;
   border-radius: 24px;
-  background: linear-gradient(120deg, rgba(123, 92, 255, 0.25), rgba(245, 194, 107, 0.12));
+  background: linear-gradient(
+    120deg,
+    rgba(123, 92, 255, 0.25),
+    rgba(245, 194, 107, 0.12)
+  );
   border: 1px solid var(--glass-border);
 }
 .now-playing img {
@@ -206,16 +299,34 @@ h2 { font-size: 22px; margin-bottom: 12px; }
   color: var(--kuning);
   font-weight: 600;
 }
-.now-playing h2 { font-size: 30px; margin: 6px 0 4px; }
-#np-artist { color: var(--teks-pudar); }
+.now-playing h2 {
+  font-size: 30px;
+  margin: 6px 0 4px;
+}
+#np-artist {
+  color: var(--teks-pudar);
+}
 
 /* animasi cover muter, cuma jalan kalau ada class "playing" */
-.spin { animation: putar 18s linear infinite; animation-play-state: paused; }
-.spin.playing { animation-play-state: running; }
-@keyframes putar { to { transform: rotate(360deg); } }
+.spin {
+  animation: putar 18s linear infinite;
+  animation-play-state: paused;
+}
+.spin.playing {
+  animation-play-state: running;
+}
+@keyframes putar {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 /* tombol mood */
-.mood-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.mood-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .mood-btn {
   height: 42px;
   padding: 0 20px;
@@ -223,7 +334,12 @@ h2 { font-size: 22px; margin-bottom: 12px; }
   border: 1px solid var(--glass-border);
   background: rgba(255, 255, 255, 0.06);
 }
-.mood-btn.active { background: var(--kuning); color: var(--bg-1); font-weight: 600; border-color: var(--kuning); }
+.mood-btn.active {
+  background: var(--kuning);
+  color: var(--bg-1);
+  font-weight: 600;
+  border-color: var(--kuning);
+}
 
 /* daftar lagu */
 .song {
@@ -236,17 +352,37 @@ h2 { font-size: 22px; margin-bottom: 12px; }
   cursor: pointer;
   transition: background 0.2s;
 }
-.song:hover { background: rgba(255, 255, 255, 0.06); }
-.song.active { background: rgba(245, 194, 107, 0.1); }
+.song:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.song.active {
+  background: rgba(245, 194, 107, 0.1);
+}
 .song.active .title,
-.song.active .no { color: var(--kuning); }
-.song img { width: 48px; height: 48px; border-radius: 10px; }
+.song.active .no {
+  color: var(--kuning);
+}
+.song img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+}
 .song .no,
 .song .artist,
-.song .duration { color: var(--teks-pudar); font-size: 14px; }
-.song .title { font-weight: 600; }
-.like-btn { font-size: 20px; color: var(--teks-pudar); }
-.like-btn.liked { color: var(--kuning); }
+.song .duration {
+  color: var(--teks-pudar);
+  font-size: 14px;
+}
+.song .title {
+  font-weight: 600;
+}
+.like-btn {
+  font-size: 20px;
+  color: var(--teks-pudar);
+}
+.like-btn.liked {
+  color: var(--kuning);
+}
 
 footer {
   padding-top: 16px;
@@ -269,16 +405,45 @@ footer {
   padding: 12px 20px;
   background: rgba(20, 16, 50, 0.6);
 }
-body.light .player { background: rgba(255, 255, 255, 0.7); }
+body.light .player {
+  background: rgba(255, 255, 255, 0.7);
+}
 
-.player-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.player-info img { width: 52px; height: 52px; border-radius: 12px; }
-#player-title { font-weight: 600; }
-#player-artist { font-size: 13px; color: var(--teks-pudar); }
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.player-info img {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+}
+#player-title {
+  font-weight: 600;
+}
+#player-artist {
+  font-size: 13px;
+  color: var(--teks-pudar);
+}
 
-.player-controls { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.buttons { display: flex; align-items: center; gap: 8px; }
-.buttons button { width: 44px; height: 44px; font-size: 18px; }
+.player-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.buttons button {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+}
 #play-btn {
   width: 52px;
   height: 52px;
@@ -296,41 +461,255 @@ body.light .player { background: rgba(255, 255, 255, 0.7); }
   font-size: 12px;
   color: var(--teks-pudar);
 }
-.progress input { flex: 1; }
-input[type="range"] { accent-color: var(--kuning); cursor: pointer; }
+.progress input {
+  flex: 1;
+}
+input[type="range"] {
+  accent-color: var(--kuning);
+  cursor: pointer;
+}
 
-.player-volume { display: flex; justify-content: flex-end; }
+.player-volume {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ================= TAMPILAN FULL ================= */
+
+/* --- area volume + tombol expand di player bar --- */
+.player-volume {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.player-volume span { font-size: 16px; line-height: 1; }
+.player-volume input { width: 110px; }
+.expand-btn {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  font-size: 13px;
+  transition: background 0.2s, color 0.2s;
+}
+.expand-btn:hover { background: var(--kuning); color: var(--bg-1); }
+
+/* --- panel full --- */
+.fullview {
+  position: fixed;
+  top: 98px;
+  bottom: 134px;
+  left: 16px;
+  right: 16px;
+  z-index: 15;
+  display: none;
+  grid-template-columns: 1fr 360px;
+  gap: 28px;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  background: #07071a;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+.fullview.open { display: grid; animation: muncul 0.35s ease; }
+@keyframes muncul {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+html:has(body.full-open) { overflow: hidden; }
+
+/* background blur dari cover, sekarang lebih gelap */
+.full-bg {
+  position: absolute;
+  inset: -80px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(80px) brightness(0.25) saturate(120%);
+  z-index: 0;
+}
+/* lapisan gelap tambahan biar teks tetap kebaca */
+.fullview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(11, 11, 31, 0.55), rgba(26, 16, 64, 0.65));
+  z-index: 0;
+}
+.full-main,
+.full-queue { position: relative; z-index: 1; }
+
+/* --- kiri: cover besar --- */
+.full-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  min-height: 0;
+}
+#full-cover {
+  width: min(320px, 42vh);
+  height: min(320px, 42vh);
+  border-radius: 50%;
+  border: 6px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 60px rgba(245, 194, 107, 0.25), 0 20px 50px rgba(0, 0, 0, 0.6);
+  margin-bottom: 18px;
+}
+#full-title { font-size: 32px; margin: 0; }
+#full-artist { color: var(--teks-pudar); font-size: 16px; }
+
+/* --- kanan: daftar selanjutnya --- */
+.full-queue {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;          /* penting biar list bisa di-scroll */
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.full-queue h3 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--kuning);
+  margin-bottom: 12px;
+}
+#queue-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 6px;
+  overscroll-behavior: contain;   /* scroll mentok nggak nyambung ke halaman */
+  scroll-behavior: smooth;
+}
+
+/* tiap lagu: gambar di kiri, teks di kanan */
+#queue-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#queue-list li:hover { background: rgba(255, 255, 255, 0.08); }
+#queue-list img {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 10px;
+}
+#queue-list div { min-width: 0; }
+#queue-list p {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#queue-list small { font-size: 12px; color: var(--teks-pudar); }
+
+/* scrollbar tipis gelap (ganti scrollbar putih) */
+#queue-list::-webkit-scrollbar { width: 6px; }
+#queue-list::-webkit-scrollbar-track { background: transparent; }
+#queue-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+}
+#queue-list { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.2) transparent; }
 
 /* ================= 8. RESPONSIF ================= */
 /* tablet */
 @media (max-width: 1024px) {
-  .quick-access { grid-template-columns: repeat(2, 1fr); }
-  .sidebar { width: 200px; }
+  .quick-access {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sidebar {
+    width: 200px;
+  }
 }
 
 /* HP */
 @media (max-width: 768px) {
   .search,
-  .player-volume { display: none; }
-  .hamburger { display: block; }
+  .player-volume {
+    display: flex;
+  }
+  .player-volume input,
+  .player-volume span {
+    display: none;
+  }
+  .hamburger {
+    display: block;
+  }
 
-  .layout { flex-direction: column; }
+  .layout {
+    flex-direction: column;
+  }
   .sidebar {
     display: none; /* disembunyiin, muncul kalau hamburger diklik */
     width: 100%;
     position: static;
   }
-  .sidebar.open { display: block; }
+  .sidebar.open {
+    display: block;
+  }
 
-  .content { padding: 18px; }
-  .greeting h1 { font-size: 26px; }
-  .now-playing { flex-direction: column; text-align: center; }
-  .song { grid-template-columns: 48px 1fr 44px; }
+  .content {
+    padding: 18px;
+  }
+  .greeting h1 {
+    font-size: 26px;
+  }
+  .now-playing {
+    flex-direction: column;
+    text-align: center;
+  }
+  .song {
+    grid-template-columns: 48px 1fr 44px;
+  }
   .song .no,
-  .song .duration { display: none; }
+  .song .duration {
+    display: none;
+  }
 
-  .player { grid-template-columns: 1fr auto; }
-  .progress { display: none; }
+  .player {
+    grid-template-columns: 1fr auto;
+  }
+  .progress {
+    display: none;
+  }
   #shuffle-btn,
-  #repeat-btn { display: none; }
-} `
+  #repeat-btn {
+    display: none;
+  }
+
+  .fullview {
+    top: 90px;
+    bottom: 100px;
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+    padding: 18px;
+  }
+
+  #full-cover {
+    width: 200px;
+    height: 200px;
+  }
+  #full-title {
+    font-size: 24px;
+  }
+}
