@@ -1,4 +1,9 @@
-/* ================= 1. VARIABEL WARNA ================= */
+/*  CSS BERSAMA (dipakai di SEMUA halaman)
+  Isi: warna, reset, scrollbar, navbar, sidebar, layout,
+        daftar lagu, tombol, player bar, tampilan full, responsif
+*/
+
+/* WARNA  */
 :root {
   --bg-1: #0b0b1f;
   --bg-2: #1a1040;
@@ -11,7 +16,7 @@
   --glass-border: rgba(255, 255, 255, 0.16);
 }
 
-/* light mode: nanti JS nambahin class "light" ke <body> */
+/* light mode: JS nambahin class "light" ke <body> */
 body.light {
   --bg-1: #e9e6ff;
   --bg-2: #d6d0ff;
@@ -21,7 +26,7 @@ body.light {
   --glass-border: rgba(26, 16, 64, 0.12);
 }
 
-/* ================= 2. RESET & DASAR ================= */
+/* RESET & DASAR */
 * {
   margin: 0;
   padding: 0;
@@ -29,36 +34,20 @@ body.light {
 }
 
 body {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Google Sans", system-ui, sans-serif;
   color: var(--teks);
   min-height: 100vh;
   padding: 16px 16px 130px; /* bawah dikasih ruang buat player */
   background:
-    radial-gradient(
-      800px 500px at 85% 0%,
-      rgba(123, 92, 255, 0.3),
-      transparent 70%
-    ),
-    radial-gradient(
-      600px 400px at 0% 100%,
-      rgba(79, 209, 255, 0.12),
-      transparent 70%
-    ),
+    radial-gradient(800px 500px at 85% 0%, rgba(123, 92, 255, 0.3), transparent 70%),
+    radial-gradient(600px 400px at 0% 100%, rgba(79, 209, 255, 0.12), transparent 70%),
     linear-gradient(160deg, var(--bg-1), var(--bg-2));
   background-attachment: fixed;
 }
 
-img {
-  display: block;
-  object-fit: cover;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-ul {
-  list-style: none;
-}
+img { display: block; object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
 button {
   font: inherit;
   color: inherit;
@@ -67,41 +56,31 @@ button {
   cursor: pointer;
 }
 
-/* ================= SCROLLBAR (semua halaman) ================= */
+h2 { font-size: 22px; margin-bottom: 12px; }
+
+.empty { color: var(--teks-pudar); font-size: 14px; }
+
+/* SCROLLBAR */
 html {
-  scroll-behavior: smooth;          /* scroll halus */
-  scrollbar-gutter: stable;         /* tempat scrollbar dijaga, jadi layout nggak loncat */
-  scrollbar-width: thin;            /* Firefox */
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
   scrollbar-color: rgba(245, 194, 107, 0.45) transparent;
 }
-
-/* Chrome, Edge, Opera */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.18);
   border-radius: 999px;
   border: 2px solid transparent;
-  background-clip: padding-box;     /* bikin thumb keliatan lebih ramping */
+  background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 194, 107, 0.6);  /* jadi kuning pas di-hover */
+  background: rgba(245, 194, 107, 0.6);
   background-clip: padding-box;
 }
 
-/* light mode: scrollbar lebih gelap biar keliatan */
-body.light::-webkit-scrollbar-thumb,
-body.light ::-webkit-scrollbar-thumb {
-  background: rgba(26, 16, 64, 0.25);
-  background-clip: padding-box;
-}
-
-/* ================= 3. EFEK GLASS (dipakai berulang) ================= */
+/* EFEK GLASS */
 .navbar,
 .sidebar,
 .content,
@@ -110,13 +89,11 @@ body.light ::-webkit-scrollbar-thumb {
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    0 10px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 10px 30px rgba(0, 0, 0, 0.3);
   border-radius: 20px;
 }
 
-/* ================= 4. NAVBAR ================= */
+/* NAVBAR */
 .navbar {
   position: sticky;
   top: 16px;
@@ -128,21 +105,10 @@ body.light ::-webkit-scrollbar-thumb {
   padding: 10px 16px;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 22px;
-}
-.logo img {
-  width: 34px;
-  height: 34px;
-}
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; }
+.logo img { width: 34px; height: 34px; }
 
-.search {
-  flex: 0 1 460px;
-}
+.search { flex: 0 1 460px; }
 .search input {
   width: 100%;
   height: 44px;
@@ -153,15 +119,9 @@ body.light ::-webkit-scrollbar-thumb {
   color: var(--teks);
   outline: none;
 }
-.search input:focus {
-  border-color: var(--kuning);
-}
+.search input:focus { border-color: var(--kuning); }
 
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.nav-right { display: flex; align-items: center; gap: 10px; }
 #theme-toggle,
 .hamburger {
   width: 44px;
@@ -176,11 +136,9 @@ body.light ::-webkit-scrollbar-thumb {
   border-radius: 50%;
   border: 2px solid var(--kuning);
 }
-.hamburger {
-  display: none;
-} /* cuma muncul di HP */
+.hamburger { display: none; } /* cuma muncul di HP */
 
-/* ================= 5. LAYOUT SIDEBAR + KONTEN ================= */
+/* LAYOUT SIDEBAR + KONTEN  */
 .layout {
   display: flex;
   gap: 16px;
@@ -202,10 +160,7 @@ body.light ::-webkit-scrollbar-thumb {
   color: var(--teks-pudar);
   font-weight: 500;
 }
-.sidebar nav a:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--teks);
-}
+.sidebar nav a:hover { background: rgba(255, 255, 255, 0.06); color: var(--teks); }
 .sidebar nav a.active {
   color: var(--kuning);
   background: rgba(245, 194, 107, 0.12);
@@ -219,6 +174,36 @@ body.light ::-webkit-scrollbar-thumb {
   color: var(--teks-pudar);
 }
 
+/* liked songs di sidebar */
+#sidebar-liked {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 50vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#sidebar-liked li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#sidebar-liked li:hover { background: rgba(255, 255, 255, 0.06); }
+#sidebar-liked img { width: 40px; height: 40px; flex-shrink: 0; border-radius: 8px; }
+#sidebar-liked div { min-width: 0; }
+#sidebar-liked p {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#sidebar-liked small { font-size: 12px; color: var(--teks-pudar); }
+
 .content {
   flex: 1;
   min-width: 0;
@@ -228,120 +213,48 @@ body.light ::-webkit-scrollbar-thumb {
   gap: 28px;
 }
 
-/* ================= 6. ISI HOME ================= */
-.greeting h1 {
-  font-size: 36px;
-}
-.greeting p {
+footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--glass-border);
   color: var(--teks-pudar);
-  margin-top: 6px;
-}
-.highlight {
-  color: var(--kuning);
+  font-size: 13px;
 }
 
-h2 {
-  font-size: 22px;
-  margin-bottom: 12px;
-}
-
-/* quick access: grid 3 kolom */
-.quick-access {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-.quick-item {
-  display: flex;
+/* TOMBOL UMUM */
+.btn-kuning,
+.btn-outline {
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
-  height: 64px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid var(--glass-border);
-  font-weight: 600;
-  text-align: left;
-  transition: background 0.2s;
-}
-.quick-item:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-.quick-item img {
-  width: 64px;
-  height: 64px;
-}
-
-/* now playing */
-.now-playing {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 24px;
-  border-radius: 24px;
-  background: linear-gradient(
-    120deg,
-    rgba(123, 92, 255, 0.25),
-    rgba(245, 194, 107, 0.12)
-  );
-  border: 1px solid var(--glass-border);
-}
-.now-playing img {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  box-shadow: 0 16px 40px rgba(123, 92, 255, 0.4);
-}
-.now-playing .label {
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--kuning);
-  font-weight: 600;
-}
-.now-playing h2 {
-  font-size: 30px;
-  margin: 6px 0 4px;
-}
-#np-artist {
-  color: var(--teks-pudar);
-}
-
-/* animasi cover muter, cuma jalan kalau ada class "playing" */
-.spin {
-  animation: putar 18s linear infinite;
-  animation-play-state: paused;
-}
-.spin.playing {
-  animation-play-state: running;
-}
-@keyframes putar {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* tombol mood */
-.mood-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.mood-btn {
-  height: 42px;
-  padding: 0 20px;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
   border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.btn-kuning {
+  background: var(--kuning);
+  color: #0b0b1f;
+  box-shadow: 0 6px 20px rgba(245, 194, 107, 0.35);
+}
+.btn-outline {
   border: 1px solid var(--glass-border);
   background: rgba(255, 255, 255, 0.06);
 }
-.mood-btn.active {
+.btn-kuning:hover,
+.btn-outline:hover { transform: translateY(-2px); }
+
+/* tombol outline baru "nyala" kuning pas di-hover */
+.btn-outline:hover {
   background: var(--kuning);
-  color: var(--bg-1);
-  font-weight: 600;
   border-color: var(--kuning);
+  color: #0b0b1f;
+  box-shadow: 0 6px 20px rgba(245, 194, 107, 0.35);
 }
 
-/* daftar lagu */
+/*  DAFTAR LAGU (Home) */
 .song {
   display: grid;
   grid-template-columns: 28px 48px 1fr auto 44px;
@@ -352,46 +265,28 @@ h2 {
   cursor: pointer;
   transition: background 0.2s;
 }
-.song:hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-.song.active {
-  background: rgba(245, 194, 107, 0.1);
-}
+.song:hover { background: rgba(255, 255, 255, 0.06); }
+.song.active { background: rgba(245, 194, 107, 0.1); }
 .song.active .title,
-.song.active .no {
-  color: var(--kuning);
-}
-.song img {
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
-}
+.song.active .no { color: var(--kuning); }
+.song img { width: 48px; height: 48px; border-radius: 10px; }
+.song .info { min-width: 0; }
 .song .no,
 .song .artist,
-.song .duration {
-  color: var(--teks-pudar);
-  font-size: 14px;
-}
-.song .title {
-  font-weight: 600;
-}
-.like-btn {
-  font-size: 20px;
-  color: var(--teks-pudar);
-}
-.like-btn.liked {
-  color: var(--kuning);
+.song .duration { color: var(--teks-pudar); font-size: 14px; }
+.song .title { font-weight: 600; }
+.song .title,
+.song .artist {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-footer {
-  padding-top: 16px;
-  border-top: 1px solid var(--glass-border);
-  color: var(--teks-pudar);
-  font-size: 13px;
-}
+.like-btn { font-size: 20px; color: var(--teks-pudar); transition: transform 0.2s; }
+.like-btn:hover { transform: scale(1.15); }
+.like-btn.liked { color: var(--kuning); }
 
-/* ================= 7. PLAYER BAR ================= */
+/*  PLAYER BAR */
 .player {
   position: fixed;
   left: 16px;
@@ -405,51 +300,30 @@ footer {
   padding: 12px 20px;
   background: rgba(20, 16, 50, 0.6);
 }
-body.light .player {
-  background: rgba(255, 255, 255, 0.7);
-}
+body.light .player { background: rgba(255, 255, 255, 0.7); }
 
-.player-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-.player-info img {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-}
-#player-title {
-  font-weight: 600;
-}
+.player-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.player-info img { width: 52px; height: 52px; flex-shrink: 0; border-radius: 12px; }
+.player-info > div { min-width: 0; }
+#player-title,
 #player-artist {
-  font-size: 13px;
-  color: var(--teks-pudar);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+#player-title { font-weight: 600; }
+#player-artist { font-size: 13px; color: var(--teks-pudar); }
+.player-like { width: 40px; height: 40px; flex-shrink: 0; font-size: 22px; }
 
-.player-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.buttons {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.buttons button {
-  width: 44px;
-  height: 44px;
-  font-size: 18px;
-}
+.player-controls { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.buttons { display: flex; align-items: center; gap: 8px; }
+.buttons button { width: 44px; height: 44px; font-size: 18px; }
 #play-btn {
   width: 52px;
   height: 52px;
   border-radius: 50%;
   background: var(--kuning);
-  color: var(--bg-1);
+  color: #0b0b1f;
   box-shadow: 0 0 24px rgba(245, 194, 107, 0.5);
 }
 
@@ -461,22 +335,9 @@ body.light .player {
   font-size: 12px;
   color: var(--teks-pudar);
 }
-.progress input {
-  flex: 1;
-}
-input[type="range"] {
-  accent-color: var(--kuning);
-  cursor: pointer;
-}
+.progress input { flex: 1; }
+input[type="range"] { accent-color: var(--kuning); cursor: pointer; }
 
-.player-volume {
-  display: flex;
-  justify-content: flex-end;
-}
-
-/* ================= TAMPILAN FULL ================= */
-
-/* --- area volume + tombol expand di player bar --- */
 .player-volume {
   display: flex;
   align-items: center;
@@ -497,9 +358,14 @@ input[type="range"] {
   font-size: 13px;
   transition: background 0.2s, color 0.2s;
 }
-.expand-btn:hover { background: var(--kuning); color: var(--bg-1); }
+.expand-btn:hover { background: var(--kuning); color: #0b0b1f; }
 
-/* --- panel full --- */
+/* animasi cover muter, jalan kalau ada class "playing" */
+.spin { animation: putar 18s linear infinite; animation-play-state: paused; }
+.spin.playing { animation-play-state: running; }
+@keyframes putar { to { transform: rotate(360deg); } }
+
+/*  TAMPILAN FULL  */
 .fullview {
   position: fixed;
   top: 98px;
@@ -516,6 +382,7 @@ input[type="range"] {
   background: #07071a;
   overflow: hidden;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  color: #edebff;
 }
 .fullview.open { display: grid; animation: muncul 0.35s ease; }
 @keyframes muncul {
@@ -524,7 +391,6 @@ input[type="range"] {
 }
 html:has(body.full-open) { overflow: hidden; }
 
-/* background blur dari cover, sekarang lebih gelap */
 .full-bg {
   position: absolute;
   inset: -80px;
@@ -533,7 +399,6 @@ html:has(body.full-open) { overflow: hidden; }
   filter: blur(80px) brightness(0.25) saturate(120%);
   z-index: 0;
 }
-/* lapisan gelap tambahan biar teks tetap kebaca */
 .fullview::after {
   content: "";
   position: absolute;
@@ -544,7 +409,6 @@ html:has(body.full-open) { overflow: hidden; }
 .full-main,
 .full-queue { position: relative; z-index: 1; }
 
-/* --- kiri: cover besar --- */
 .full-main {
   display: flex;
   flex-direction: column;
@@ -563,17 +427,16 @@ html:has(body.full-open) { overflow: hidden; }
   margin-bottom: 18px;
 }
 #full-title { font-size: 32px; margin: 0; }
-#full-artist { color: var(--teks-pudar); font-size: 16px; }
+#full-artist { color: #a9a6cc; font-size: 16px; }
 
-/* --- kanan: daftar selanjutnya --- */
 .full-queue {
   display: flex;
   flex-direction: column;
-  min-height: 0;          /* penting biar list bisa di-scroll */
+  min-height: 0;
   padding: 18px;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--glass-border);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -591,11 +454,8 @@ html:has(body.full-open) { overflow: hidden; }
   flex-direction: column;
   gap: 4px;
   padding-right: 6px;
-  overscroll-behavior: contain;   /* scroll mentok nggak nyambung ke halaman */
-  scroll-behavior: smooth;
+  overscroll-behavior: contain;
 }
-
-/* tiap lagu: gambar di kiri, teks di kanan */
 #queue-list li {
   display: flex;
   align-items: center;
@@ -606,12 +466,7 @@ html:has(body.full-open) { overflow: hidden; }
   transition: background 0.2s;
 }
 #queue-list li:hover { background: rgba(255, 255, 255, 0.08); }
-#queue-list img {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  border-radius: 10px;
-}
+#queue-list img { width: 48px; height: 48px; flex-shrink: 0; border-radius: 10px; }
 #queue-list div { min-width: 0; }
 #queue-list p {
   font-size: 14px;
@@ -620,82 +475,48 @@ html:has(body.full-open) { overflow: hidden; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#queue-list small { font-size: 12px; color: var(--teks-pudar); }
+#queue-list small { font-size: 12px; color: #a9a6cc; }
 
-/* scrollbar tipis gelap (ganti scrollbar putih) */
-#queue-list::-webkit-scrollbar { width: 6px; }
-#queue-list::-webkit-scrollbar-track { background: transparent; }
-#queue-list::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 6px;
-}
-#queue-list { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.2) transparent; }
-
-/* ================= 8. RESPONSIF ================= */
-/* tablet */
+/* RESPONSIF (bagian bersama) */
 @media (max-width: 1024px) {
-  .quick-access {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .sidebar {
-    width: 200px;
-  }
+  .sidebar { width: 200px; }
+  .fullview { grid-template-columns: 1fr 280px; }
 }
 
-/* HP */
 @media (max-width: 768px) {
-  .search,
-  .player-volume {
-    display: flex;
-  }
-  .player-volume input,
-  .player-volume span {
-    display: none;
-  }
-  .hamburger {
-    display: block;
-  }
+  .search { display: none; }
+  .hamburger { display: block; }
 
-  .layout {
-    flex-direction: column;
-  }
+  .layout { flex-direction: column; }
   .sidebar {
-    display: none; /* disembunyiin, muncul kalau hamburger diklik */
+    display: none; /* muncul kalau hamburger diklik */
     width: 100%;
     position: static;
   }
-  .sidebar.open {
-    display: block;
-  }
+  .sidebar.open { display: block; }
 
-  .content {
-    padding: 18px;
-  }
-  .greeting h1 {
-    font-size: 26px;
-  }
-  .now-playing {
-    flex-direction: column;
-    text-align: center;
-  }
-  .song {
-    grid-template-columns: 48px 1fr 44px;
-  }
+  .content { padding: 18px; }
+
+  .song { grid-template-columns: 48px 1fr 44px; }
   .song .no,
-  .song .duration {
-    display: none;
-  }
+  .song .duration { display: none; }
 
-  .player {
-    grid-template-columns: 1fr auto;
-  }
-  .progress {
-    display: none;
-  }
+  .progress { display: none; }
   #shuffle-btn,
-  #repeat-btn {
-    display: none;
+  #repeat-btn { display: none; }
+  .player-volume input,
+  .player-volume span { display: none; }
+  .player {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding: 10px 12px;
   }
+  .player-like,
+  #player-artist { display: none; }
+  .player-info img { width: 44px; height: 44px; }
+  .buttons { gap: 2px; }
+  .buttons button { width: 38px; height: 38px; }
+  #play-btn { width: 46px; height: 46px; }
 
   .fullview {
     top: 90px;
@@ -704,12 +525,6 @@ html:has(body.full-open) { overflow: hidden; }
     overflow-y: auto;
     padding: 18px;
   }
-
-  #full-cover {
-    width: 200px;
-    height: 200px;
-  }
-  #full-title {
-    font-size: 24px;
-  }
+  #full-cover { width: 200px; height: 200px; }
+  #full-title { font-size: 24px; }
 }

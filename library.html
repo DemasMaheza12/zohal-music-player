@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Zohal - Library</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="library.css" />
   </head>
   <body>
-    <!-- ========== NAVBAR ========== -->
+    <!-- NAVBAR -->
     <header class="navbar">
       <a href="index.html" class="logo">
-        <img src="assets/logo.png" alt="Logo Zohal" />
-        <span>Zohal</span>
+        <span>🪐Zohal</span>
       </a>
 
       <div class="search">
@@ -30,14 +30,14 @@
       <div class="nav-right">
         <button id="theme-toggle" aria-label="Ganti tema">🌙</button>
         <a href="profile.html" class="avatar" aria-label="Buka profil">
-          <img src="assets/avatar.png" alt="Foto profil" />
+          <img src="assets/profile.jpg" alt="Foto profil" />
         </a>
         <button id="menu-toggle" class="hamburger" aria-label="Buka menu">☰</button>
       </div>
     </header>
 
     <div class="layout">
-      <!-- ========== SIDEBAR ========== -->
+      <!-- SIDEBAR -->
       <aside class="sidebar" id="sidebar">
         <nav>
           <ul>
@@ -52,7 +52,7 @@
         </ul>
       </aside>
 
-      <!-- ========== KONTEN LIBRARY ========== -->
+      <!-- LIBRARY -->
       <main class="content">
         <section class="library-hero">
           <div class="library-icon" aria-hidden="true">♥</div>
@@ -79,7 +79,7 @@
       </main>
     </div>
 
-    <!-- ========== TAMPILAN FULL ========== -->
+    <!-- TAMPILAN FULL -->
     <section class="fullview" id="fullview" aria-label="Tampilan penuh lagu">
       <div class="full-bg" id="full-bg"></div>
 
@@ -95,7 +95,7 @@
       </aside>
     </section>
 
-    <!-- ========== PLAYER BAR ========== -->
+    <!-- PLAYER BAR -->
     <div class="player">
       <div class="player-info">
         <img src="" alt="Cover lagu" id="player-cover" />
@@ -103,6 +103,7 @@
           <p id="player-title">Judul Lagu</p>
           <p id="player-artist">Nama Artis</p>
         </div>
+        <button id="player-like" class="like-btn player-like" aria-label="Suka lagu ini">♡</button>
       </div>
 
       <div class="player-controls">
@@ -129,6 +130,11 @@
       <audio id="audio"></audio>
     </div>
 
+    <script src="js/data.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/like.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/ui.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

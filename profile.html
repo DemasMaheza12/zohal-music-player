@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Zohal - Profile</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="profile.css" />
   </head>
   <body>
-    <!-- ========== NAVBAR ========== -->
+    <!-- NAVBAR -->
     <header class="navbar">
       <a href="index.html" class="logo">
-        <img src="assets/logo.png" alt="Logo Zohal" />
-        <span>Zohal</span>
+        <span>🪐Zohal</span>
       </a>
 
       <div class="search">
@@ -30,14 +30,14 @@
       <div class="nav-right">
         <button id="theme-toggle" aria-label="Ganti tema">🌙</button>
         <a href="profile.html" class="avatar" aria-label="Buka profil">
-          <img src="assets/avatar.png" alt="Foto profil" />
+          <img src="assets/profile.jpg" alt="Foto profil" />
         </a>
         <button id="menu-toggle" class="hamburger" aria-label="Buka menu">☰</button>
       </div>
     </header>
 
     <div class="layout">
-      <!-- ========== SIDEBAR ========== -->
+      <!-- SIDEBAR -->
       <aside class="sidebar" id="sidebar">
         <nav>
           <ul>
@@ -52,10 +52,12 @@
         </ul>
       </aside>
 
-      <!-- ========== KONTEN PROFILE ========== -->
+      <!-- PROFILE -->
       <main class="content">
         <section class="profile-card">
-          <img src="assets/avatar.png" alt="Foto Demaz" class="profile-photo" />
+          <div class="photo-ring">
+            <img src="assets/profile.jpg" alt="Foto Demaz" class="profile-photo" />
+          </div>
           <div>
             <h1>Demaz</h1>
             <p class="role">Mahasiswa Informatika</p>
@@ -82,35 +84,9 @@
           </div>
 
           <div class="socials">
-            <a href="https://github.com/USERNAME" target="_blank" class="btn-kuning">GitHub</a>
+            <a href="https://github.com/USERNAME" target="_blank" class="btn-outline">GitHub</a>
             <a href="https://instagram.com/USERNAME" target="_blank" class="btn-outline">Instagram</a>
             <a href="https://linkedin.com/in/USERNAME" target="_blank" class="btn-outline">LinkedIn</a>
-          </div>
-        </section>
-
-        <section class="about">
-          <h2>Tentang Zohal</h2>
-          <div class="about-grid">
-            <div class="about-item">
-              <p class="about-icon">🎧</p>
-              <h3>Putar Musik</h3>
-              <p>Play, pause, next, prev, shuffle, repeat, dan atur volume.</p>
-            </div>
-            <div class="about-item">
-              <p class="about-icon">♥</p>
-              <h3>Liked Songs</h3>
-              <p>Simpan lagu favorit, tetap tersimpan walau browser ditutup.</p>
-            </div>
-            <div class="about-item">
-              <p class="about-icon">🌙</p>
-              <h3>Night Mode</h3>
-              <p>Ganti tema gelap atau terang sesuai selera.</p>
-            </div>
-            <div class="about-item">
-              <p class="about-icon">🪐</p>
-              <h3>Tema Luar Angkasa</h3>
-              <p>Desain glass dengan nuansa galaksi dan Saturnus.</p>
-            </div>
           </div>
         </section>
 
@@ -120,7 +96,7 @@
       </main>
     </div>
 
-    <!-- ========== TAMPILAN FULL ========== -->
+    <!-- TAMPILAN FULL  -->
     <section class="fullview" id="fullview" aria-label="Tampilan penuh lagu">
       <div class="full-bg" id="full-bg"></div>
 
@@ -136,7 +112,7 @@
       </aside>
     </section>
 
-    <!-- ========== PLAYER BAR ========== -->
+    <!-- PLAYER BAR  -->
     <div class="player">
       <div class="player-info">
         <img src="" alt="Cover lagu" id="player-cover" />
@@ -144,6 +120,7 @@
           <p id="player-title">Judul Lagu</p>
           <p id="player-artist">Nama Artis</p>
         </div>
+        <button id="player-like" class="like-btn player-like" aria-label="Suka lagu ini">♡</button>
       </div>
 
       <div class="player-controls">
@@ -170,6 +147,11 @@
       <audio id="audio"></audio>
     </div>
 
+    <script src="js/data.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/like.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/ui.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

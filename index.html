@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Zohal - Home</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home.css" />
   </head>
   <body>
-    <!-- ========== NAVBAR ========== -->
+    <!-- NAVBAR -->
     <header class="navbar">
       <a href="index.html" class="logo">
         <span>🪐Zohal</span>
@@ -38,7 +39,7 @@
     </header>
 
     <div class="layout">
-      <!-- ========== SIDEBAR ========== -->
+      <!-- SIDEBAR -->
       <aside class="sidebar" id="sidebar">
         <nav>
           <ul>
@@ -53,9 +54,9 @@
         </ul>
       </aside>
 
-      <!-- ========== KONTEN UTAMA ========== -->
+      <!-- KONTEN UTAMA -->
       <main class="content">
-        <!-- 1. Sapaan -->
+        <!-- Sapaan -->
         <section class="greeting">
           <h1>
             <span id="greet">Halo</span>, <span class="highlight">Demaz</span>
@@ -63,10 +64,10 @@
           <p>Mau orbit ke lagu mana hari ini?</p>
         </section>
 
-        <!-- 2. Akses cepat (diisi JS) -->
+        <!-- Akses cepat (diisi JS) -->
         <section class="quick-access" id="quick-access"></section>
 
-        <!-- 3. Sedang diputar -->
+        <!-- Sedang diputar -->
         <section class="now-playing">
           <img
             src=""
@@ -81,7 +82,7 @@
           </div>
         </section>
 
-        <!-- 4. Filter mood -->
+        <!-- Filter mood -->
         <section class="mood">
           <h2>Jelajahi Galaksi</h2>
           <div class="mood-buttons">
@@ -93,7 +94,7 @@
           </div>
         </section>
 
-        <!-- 5. Daftar lagu (diisi JS) -->
+        <!-- Daftar lagu (diisi JS) -->
         <section class="song-list">
           <h2>Semua Lagu</h2>
           <ul id="playlist"></ul>
@@ -105,7 +106,7 @@
       </main>
     </div>
 
-    <!-- ========== TAMPILAN FULL ========== -->
+    <!-- TAMPILAN FULL -->
     <section class="fullview" id="fullview" aria-label="Tampilan penuh lagu">
       <div class="full-bg" id="full-bg"></div>
 
@@ -121,7 +122,7 @@
       </aside>
     </section>
 
-    <!-- ========== PLAYER BAR ========== -->
+    <!-- PLAYER BAR -->
     <div class="player">
       <div class="player-info">
         <img src="" alt="Cover lagu" id="player-cover" />
@@ -129,6 +130,13 @@
           <p id="player-title">Judul Lagu</p>
           <p id="player-artist">Nama Artis</p>
         </div>
+        <button
+          id="player-like"
+          class="like-btn player-like"
+          aria-label="Suka lagu ini"
+        >
+          ♡
+        </button>
       </div>
 
       <div class="player-controls">
@@ -175,6 +183,11 @@
       <audio id="audio"></audio>
     </div>
 
+    <script src="js/data.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/like.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/ui.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

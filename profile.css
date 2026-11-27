@@ -1,0 +1,80 @@
+/* CSS khusus halaman Profile */
+
+/* kartu profil di tengah */
+.profile-card {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 40px 28px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 20px 50px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+/* cahaya ungu tipis di atas kartu */
+.profile-card::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  width: 420px;
+  height: 260px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(123, 92, 255, 0.35), transparent);
+  pointer-events: none;
+}
+.profile-card > * { position: relative; }
+
+/* foto dengan cincin warna-warni (kayak cincin Saturnus) */
+.photo-ring {
+  width: 140px;
+  height: 140px;
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ungu), var(--cyan), var(--kuning), var(--ungu));
+  box-shadow: 0 0 40px rgba(123, 92, 255, 0.4);
+}
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid var(--bg-1);
+}
+
+.profile-card h1 { font-size: 36px; }
+.role { color: var(--cyan); font-weight: 600; margin-top: 6px; font-size: 14px; }
+.bio { color: var(--teks-pudar); max-width: 480px; line-height: 1.7; font-size: 15px; }
+
+/* statistik */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+.stat {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+}
+.stat-num { font-size: 30px; font-weight: 700; color: var(--kuning); }
+.stat-label { font-size: 13px; color: var(--teks-pudar); margin-top: 4px; }
+
+.socials { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+
+/* responsif */
+@media (max-width: 768px) {
+  .profile-card { padding: 28px 18px; }
+  .profile-card h1 { font-size: 28px; }
+  .stat { padding: 12px; }
+  .stat-num { font-size: 24px; }
+}
